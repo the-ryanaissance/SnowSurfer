@@ -469,15 +469,15 @@ MonoBehaviour:
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-    - position: {x: 58.805893, y: 0.58864605, z: 0}
-      leftTangent: {x: -0.09259796, y: -0.00015699863, z: 0}
-      rightTangent: {x: 1.0005455, y: 0.0016916394, z: 0}
+    - position: {x: 62.290676, y: 0.5116397, z: 0}
+      leftTangent: {x: -0.09261322, y: -0.00015717745, z: 0}
+      rightTangent: {x: 1.0005302, y: 0.0016914606, z: 0}
       mode: 1
       height: 1
       spriteIndex: 0
       corner: 1
       m_CornerMode: 1
-    - position: {x: 56.4718, y: -4.0845017, z: 0}
+    - position: {x: 60.827778, y: -4.0845017, z: 0}
       leftTangent: {x: 0.5439377, y: 0.00042247772, z: 0}
       rightTangent: {x: -0.5438957, y: -0.00042295456, z: 0}
       mode: 1
@@ -566,8 +566,8 @@ SpriteShapeRenderer:
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   m_LocalAABB:
-    m_Center: {x: 22.91335, y: 3.4529676, z: 0}
-    m_Extent: {x: 36.94175, y: 8.382236, z: 0}
+    m_Center: {x: 24.695702, y: 3.4532204, z: 0}
+    m_Extent: {x: 38.724102, y: 8.381983, z: 0}
   m_SpriteSortPoint: 0
 --- !u!4 &861296268
 Transform:
