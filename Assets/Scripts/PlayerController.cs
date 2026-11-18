@@ -3,15 +3,19 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] float torqueAmount = 1000f; 
+ 
     InputAction moveAction; 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    Rigidbody2D rigidbodyPlayer; 
+    
     void Start()
     {
         
         moveAction = InputSystem.actions.FindAction("Move");
+        rigidbodyPlayer = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
+     
     void Update()
     {
 
@@ -19,6 +23,27 @@ public class PlayerController : MonoBehaviour
         Vector2 moveVector; 
 
         moveVector = moveAction.ReadValue<Vector2>(); 
+
+
         print(moveVector); 
+
+        if(moveVector.x<0){
+
+            rigidbodyPlayer.AddTorque(torqueAmount);
+
+
+        }
+
+        else if(moveVector.x>0){
+
+            rigidbodyPlayer.AddTorque(-torqueAmount);
+
+
+        }
+
+
+        
+
+
     }
 }
