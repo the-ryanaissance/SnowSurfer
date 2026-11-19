@@ -1,16 +1,26 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CrashDetector : MonoBehaviour
+
 {
+    [SerializeField] float crashDelay = 1f;
+
     void OnTriggerEnter2D(Collider2D collision){
 
         int layerIndex = LayerMask.NameToLayer("Floor");
 
         if(collision.gameObject.layer == layerIndex ){
-            print("You lost!");
+            Invoke("ReloadScene", crashDelay);
 
         }
         
+
+
+    }
+
+    void ReloadScene(){
+        SceneManager.LoadScene(0);
 
 
     }
