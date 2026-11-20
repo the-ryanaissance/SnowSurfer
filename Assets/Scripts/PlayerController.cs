@@ -3,29 +3,47 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] float torqueAmount = 1000f; 
+    [SerializeField] float torqueAmount = 1700f; 
+
+    [SerializeField] float baseSpeed = 200f;
+    [SerializeField] float boostSpeed = 450f;
+
+
  
     InputAction moveAction; 
     Rigidbody2D rigidbodyPlayer; 
+    Vector2 moveVector;
+
+    SurfaceEffector2D surfaceEffector2d;
     
     void Start()
     {
         
         moveAction = InputSystem.actions.FindAction("Move");
         rigidbodyPlayer = GetComponent<Rigidbody2D>();
+        surfaceEffector2d = FindAnyObjectByType<SurfaceEffector2D>();
     }
 
      
     void Update()
     {
 
+        RotatePlayer();
+        BoostPlayer();
+
+        
+    }
+
+    void RotatePlayer(){
+
+       
         //move action is of type vector 2 (x,y) for up-down and left-right
-        Vector2 moveVector; 
+         
 
         moveVector = moveAction.ReadValue<Vector2>(); 
 
 
-        print(moveVector); 
+        //print(moveVector); 
 
         if(moveVector.x<0){
 
@@ -41,8 +59,27 @@ public class PlayerController : MonoBehaviour
 
         }
 
+    }
 
-        
+    void BoostPlayer(){
+
+        if(moveVector.y>0){
+
+            surfaceEffector2d.speed = boostSpeed;
+
+    
+
+        }
+
+        else {
+
+            surfaceEffector2d.speed = baseSpeed;
+
+
+        }
+
+  
+
 
 
     }
