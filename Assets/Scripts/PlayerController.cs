@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rigidbodyPlayer; 
     Vector2 moveVector;
 
+    bool canControlPlayer = true;
+
     SurfaceEffector2D surfaceEffector2d;
     
     void Start()
@@ -27,9 +29,12 @@ public class PlayerController : MonoBehaviour
      
     void Update()
     {
+        if(canControlPlayer){
+            RotatePlayer();
+            BoostPlayer();
+        }
 
-        RotatePlayer();
-        BoostPlayer();
+
 
         
     }
@@ -78,9 +83,12 @@ public class PlayerController : MonoBehaviour
 
         }
 
-  
 
+    }
 
+    public void DisableControls(){
+
+        canControlPlayer = false;
 
     }
 }
