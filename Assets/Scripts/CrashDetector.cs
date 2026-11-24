@@ -25,6 +25,7 @@ public class CrashDetector : MonoBehaviour
         if(collision.gameObject.layer == layerIndex ){
             crashParticles.Play();
             playerController.DisableControls();
+         
             Invoke("ReloadScene", crashDelay);
 
 

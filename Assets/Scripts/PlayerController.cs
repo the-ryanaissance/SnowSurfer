@@ -8,15 +8,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float baseSpeed = 200f;
     [SerializeField] float boostSpeed = 450f;
 
-
  
     InputAction moveAction; 
     Rigidbody2D rigidbodyPlayer; 
+    SurfaceEffector2D surfaceEffector2d;
     Vector2 moveVector;
 
     bool canControlPlayer = true;
+    float previousRotation;
+    float totalRotation;
+    int flipCount; 
 
-    SurfaceEffector2D surfaceEffector2d;
+
+    
     
     void Start()
     {
@@ -32,6 +36,7 @@ public class PlayerController : MonoBehaviour
         if(canControlPlayer){
             RotatePlayer();
             BoostPlayer();
+            CalculateFlips();
         }
 
 
@@ -91,4 +96,28 @@ public class PlayerController : MonoBehaviour
         canControlPlayer = false;
 
     }
+
+
+    void CalculateFlips()
+    {
+        float currentRotation = transform.rotation.eulerAngles.z;
+
+        totalRotation += Mathf.DeltaAngle(previousRotation, currentRotation);
+        // getting difference between previous and current rotation
+
+        if(totalRotation >= 340f || totalRotation <= -340f){
+            //340 for leniency towards the player not having to do a perfect flip
+            
+            flipCount++;
+            totalRotation = 0f;
+            print(flipCount);
+   
+        }
+        
+        previousRotation = currentRotation;
+    
+
+    }
+
+
 }
