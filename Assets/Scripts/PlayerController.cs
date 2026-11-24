@@ -13,11 +13,12 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rigidbodyPlayer; 
     SurfaceEffector2D surfaceEffector2d;
     Vector2 moveVector;
+    ScoreManager scoreManager;
 
     bool canControlPlayer = true;
     float previousRotation;
     float totalRotation;
-    int flipCount; 
+  
 
 
     
@@ -28,6 +29,7 @@ public class PlayerController : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Move");
         rigidbodyPlayer = GetComponent<Rigidbody2D>();
         surfaceEffector2d = FindAnyObjectByType<SurfaceEffector2D>();
+        scoreManager = FindFirstObjectByType<ScoreManager>();
     }
 
      
@@ -108,9 +110,9 @@ public class PlayerController : MonoBehaviour
         if(totalRotation >= 340f || totalRotation <= -340f){
             //340 for leniency towards the player not having to do a perfect flip
             
-            flipCount++;
+
             totalRotation = 0f;
-            print(flipCount);
+            scoreManager.AddScore(100); // 100 points for each flip
    
         }
         
