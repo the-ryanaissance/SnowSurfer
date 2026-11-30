@@ -121,5 +121,20 @@ public class PlayerController : MonoBehaviour
 
     }
 
+    public void ActivatePowerup(PowerupSO powerup)
+    {
+        if (powerup.GetPowerupType() == "speed")
+        {
+            baseSpeed += powerup.GetPowerupValueChange();
+            boostSpeed += powerup.GetPowerupValueChange();
+        }
+
+        else if (powerup.GetPowerupType() == "torque")
+        {
+            torqueAmount += powerup.GetPowerupValueChange();
+        }
+
+    }
+
 
 }
