@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Short Torque
   m_EditorClassIdentifier: 
   powerupType: torque
-  powerupValueChange: 300
+  powerupValueChange: 600
   duration: 2

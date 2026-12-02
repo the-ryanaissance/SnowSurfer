@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Short Speed
   m_EditorClassIdentifier: 
   powerupType: speed
-  powerupValueChange: 200
-  duration: 2
+  powerupValueChange: 300
+  duration: 3
