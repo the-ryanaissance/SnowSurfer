@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float baseSpeed = 200f;
     [SerializeField] float boostSpeed = 450f;
 
+    [SerializeField]  ParticleSystem powerupParicles;
+
  
     InputAction moveAction; 
     Rigidbody2D rigidbodyPlayer; 
@@ -18,6 +20,7 @@ public class PlayerController : MonoBehaviour
     bool canControlPlayer = true;
     float previousRotation;
     float totalRotation;
+    int activePowerups = 0;
   
 
 
@@ -114,7 +117,7 @@ public class PlayerController : MonoBehaviour
             totalRotation = 0f;
             scoreManager.AddScore(100); // 100 points for each flip
    
-        }
+        } 
         
         previousRotation = currentRotation;
     
@@ -123,6 +126,8 @@ public class PlayerController : MonoBehaviour
 
     public void ActivatePowerup(PowerupSO powerup)
     {
+        powerupParicles.Play();
+        activePowerups += 1;
         if (powerup.GetPowerupType() == "speed")
         {
             baseSpeed += powerup.GetPowerupValueChange();
@@ -138,6 +143,12 @@ public class PlayerController : MonoBehaviour
 
     public void DeactivatePowerup(PowerupSO powerup)
     {
+
+        activePowerups -= 1;
+
+        if(activePowerups == 0){
+            powerupParicles.Stop();
+        }
         if (powerup.GetPowerupType() == "speed")
         {
             baseSpeed -= powerup.GetPowerupValueChange();

@@ -7,7 +7,6 @@ public class PowerupManager : MonoBehaviour
     PlayerController playerController;
 
     SpriteRenderer spriteRenderer;
-
     float timeLeft; 
 
 
