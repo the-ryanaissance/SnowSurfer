@@ -5824,7 +5824,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b222d09d3c5599f409ee8fd6d0526470, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  powerup: {fileID: 11400000, guid: 204d1bc42bcce3c44b1c7c3a18d1eae7, type: 2}
+  powerup: {fileID: 11400000, guid: fb463ef41c9b31b478cd388b8d90e3cf, type: 2}
 --- !u!1 &340282334
 GameObject:
   m_ObjectHideFlags: 0
@@ -19938,8 +19938,8 @@ ParticleSystem:
     startColor:
       serializedVersion: 2
       minMaxState: 2
-      minColor: {r: 1, g: 0.924512, b: 0.35686278, a: 1}
-      maxColor: {r: 0.9764706, g: 0.25395647, b: 0.11372549, a: 1}
+      minColor: {r: 0.721538, g: 0.4009434, b: 1, a: 1}
+      maxColor: {r: 0.9764706, g: 0.11372549, b: 0.8494292, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -20002,8 +20002,8 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     startSize:
       serializedVersion: 2
-      minMaxState: 3
-      scalar: 0.5
+      minMaxState: 0
+      scalar: 1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -20055,7 +20055,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 3
+      minMaxState: 0
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -20108,7 +20108,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 3
+      minMaxState: 0
       scalar: 1
       minScalar: 1
       maxCurve:
