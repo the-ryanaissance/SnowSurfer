@@ -128,6 +128,7 @@ public class PlayerController : MonoBehaviour
     {
         powerupParicles.Play();
         activePowerups += 1;
+
         if (powerup.GetPowerupType() == "speed")
         {
             baseSpeed += powerup.GetPowerupValueChange();
