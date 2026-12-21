@@ -10,12 +10,12 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField]  ParticleSystem powerupParicles;
 
- 
+    [SerializeField]     ScoreManager scoreManager;
     InputAction moveAction; 
     Rigidbody2D rigidbodyPlayer; 
     SurfaceEffector2D surfaceEffector2d;
     Vector2 moveVector;
-    ScoreManager scoreManager;
+
 
     bool canControlPlayer = true;
     float previousRotation;
@@ -32,7 +32,7 @@ public class PlayerController : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Move");
         rigidbodyPlayer = GetComponent<Rigidbody2D>();
         surfaceEffector2d = FindAnyObjectByType<SurfaceEffector2D>();
-        scoreManager = FindFirstObjectByType<ScoreManager>();
+      
     }
 
      
